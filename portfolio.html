@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DJ Vibes - Portfolio</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body {background:#0d0d0d; color:#fff; line-height:1.6;}
+    a {text-decoration:none; color:inherit;}
+    
+    /* Header */
+    header {position:fixed; width:100%; top:0; left:0; background:rgba(17,17,17,0.95); padding:15px 40px; display:flex; justify-content:space-between; align-items:center; z-index:100; backdrop-filter:blur(10px);}
+    header h1 {color:#ff0066;}
+    nav ul {list-style:none; display:flex; gap:25px;}
+    nav a:hover {color:#ff0066; text-shadow:0 0 8px #ff0066;}
+    
+    section {padding:100px 60px; text-align:center;}
+    h2 {color:#ff0066; margin-bottom:25px; text-shadow:0 0 10px #ff0066;}
+
+    /* Gallery */
+    .gallery {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
+    .gallery img {width:100%; border-radius:15px; transition:0.4s;}
+    .gallery img:hover {transform:scale(1.05); box-shadow:0 0 20px #ff0066;}
+
+    /* Genres - flip cards */
+    .genres {max-width:1100px; margin:auto; margin-top:80px;}
+    .genre-list {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px; perspective:1000px;}
+    .genre-card {
+      position:relative; width:100%; height:220px; cursor:pointer;
+      transform-style:preserve-3d; transition:transform 0.7s ease;
+    }
+    .genre-card:hover {transform:rotateY(180deg);}
+    .genre-front, .genre-back {
+      position:absolute; width:100%; height:100%; backface-visibility:hidden;
+      border-radius:15px; display:flex; align-items:center; justify-content:center;
+      padding:20px; text-align:center; font-size:1.1rem;
+    }
+    .genre-front {
+      background:linear-gradient(135deg,#ff0066,#ff3399);
+      color:#fff; font-weight:700; font-size:1.3rem;
+      box-shadow:0 0 15px rgba(255,0,102,0.5);
+    }
+    .genre-back {
+      background:#1a1a1a; color:#ddd; transform:rotateY(180deg);
+      border:1px solid #ff0066;
+    }
+
+    /* Skills */
+    .skills {max-width:1000px; margin:80px auto;}
+    .skill-list {display:flex; flex-wrap:wrap; justify-content:center; gap:15px;}
+    .skill {
+      background:#1a1a1a; padding:15px 25px; border-radius:30px;
+      color:#ff0066; font-weight:600; border:1px solid #ff0066;
+      box-shadow:0 0 10px rgba(255,0,102,0.3);
+      transition:0.4s; cursor:pointer;
+    }
+    .skill:hover {
+      background:#ff0066; color:#fff;
+      box-shadow:0 0 25px #ff0066, 0 0 50px #ff3399;
+      transform:translateY(-5px) scale(1.05);
+    }
+
+    /* Past Events */
+    .events {max-width:1100px; margin:80px auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:25px;}
+    .event {
+      background:linear-gradient(145deg, #1a1a1a, #0d0d0d);
+      padding:25px; border-radius:15px; text-align:left;
+      border:1px solid rgba(255,0,102,0.3); box-shadow:0 0 20px rgba(255,0,102,0.15);
+      transition:0.4s; position:relative; overflow:hidden;
+    }
+    .event h3 {color:#ff0066; margin-bottom:12px;}
+    .event::before {
+      content:""; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+      background:conic-gradient(#ff0066, transparent, #ff3399, transparent);
+      animation:rotate 6s linear infinite; z-index:0;
+    }
+    .event:hover {
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 0 30px rgba(255,0,102,0.5);
+    }
+    .event div {position:relative; z-index:1;}
+    @keyframes rotate {100% {transform:rotate(360deg);}}
+
+    /* Mixes */
+    .mixes {margin-top:80px;}
+    .mix-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;}
+    iframe {width:100%; height:200px; border:none; border-radius:12px;}
+
+    footer {background:#111; text-align:center; padding:20px; font-size:0.9rem;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DJ Vibes</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Gallery -->
+  <section class="gallery-section">
+    <h2>Event Highlights</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80" alt="DJ event 1">
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=80" alt="DJ event 2">
+      <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="DJ event 3">
+      <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=80" alt="DJ event 4">
+    </div>
+  </section>
+
+  <!-- Genres -->
+  <section class="genres">
+    <h2>Genres I Specialize In</h2>
+    <div class="genre-list">
+      <div class="genre-card">
+        <div class="genre-front">EDM</div>
+        <div class="genre-back">High-energy drops & festival vibes to keep the crowd jumping.</div>
+      </div>
+      <div class="genre-card">
+        <div class="genre-front">Hip-Hop</div>
+        <div class="genre-back">Beats, bars & smooth transitions for an urban vibe.</div>
+      </div>
+      <div class="genre-card">
+        <div class="genre-front">Bollywood</div>
+        <div class="genre-back">Desi beats mixed with global grooves for all celebrations.</div>
+      </div>
+      <div class="genre-card">
+        <div class="genre-front">Techno</div>
+        <div class="genre-back">Underground sounds with deep, driving rhythms.</div>
+      </div>
+      
+  </section>
+
+  <!-- Skills -->
+  <section class="skills">
+    <h2>My Skills & Equipment</h2>
+    <div class="skill-list">
+      <div class="skill">🎧 Live Remixing</div>
+      <div class="skill">🥁 Beat Matching</div>
+      <div class="skill">🔥 Crowd Reading</div>
+      <div class="skill">🎛️ Pioneer CDJs</div>
+      <div class="skill">💻 Traktor Pro</div>
+      <div class="skill">🎹 Ableton Live</div>
+    </div>
+  </section>
+
+  <!-- Past Events -->
+  <section class="events">
+    <h2>Past Events</h2>
+    <div class="event"><div>
+      <h3>🎉 Sunburn Pre-Party</h3>
+      <p>Opened for international DJs and set the vibe for 2000+ people with electrifying EDM beats.</p>
+    </div></div>
+    <div class="event"><div>
+      <h3>🏙️ Club XYZ Residency</h3>
+      <p>Weekly performances, hyping the crowd with a mix of Bollywood and Hip-Hop bangers.</p>
+    </div></div>
+    <div class="event"><div>
+      <h3>🌴 Destination Wedding, Goa</h3>
+      <p>Created a magical vibe with romantic tunes and high-energy dance tracks across 3 days.</p>
+    </div></div>
+  </section>
+
+  
+
+  <footer>
+    <p>&copy; 2025 DJ Vibes | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
